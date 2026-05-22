@@ -1,0 +1,15 @@
+const { Pool } = require('pg');
+
+const pool = new Pool({
+  user: process.env.PGUSER,
+  password: process.env.PGPASSWORD,
+  host: process.env.PGHOST,
+  port: process.env.PGPORT,
+  database: process.env.PGDATABASE,
+});
+
+pool.on('error', (error) => {
+  console.error('Unexpected error on idle client', error);
+});
+
+module.exports = pool;
